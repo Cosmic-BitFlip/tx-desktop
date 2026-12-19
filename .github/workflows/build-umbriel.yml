@@ -53,6 +53,9 @@ jobs:
             done
             cd umbriel
             meson setup build -Dinit=none -Dtests=disabled -Dharness=disabled -Djemalloc=disabled -Dtermux=true 2>&1 | tee "$HOME/work/meson.log"
+            mstatus=${PIPESTATUS[0]}
+            [ "$mstatus" -eq 0 ] || exit "$mstatus"
+            ninja -C build -k 0 2>&1 | tee "$HOME/work/ninja.log"
             exit ${PIPESTATUS[0]}
           ' _ "${{ steps.lock.outputs.url }}" "${{ steps.lock.outputs.commit }}"
 
@@ -62,6 +65,7 @@ jobs:
           H=$($TX sh -c 'echo $HOME')
           mkdir -p out
           docker cp tmx:$H/work/meson.log out/ || true
+          docker cp tmx:$H/work/ninja.log out/ || true
           docker cp tmx:$H/work/umbriel/build/meson-logs/meson-log.txt out/ || true
 
       - uses: actions/upload-artifact@v4
