@@ -42,4 +42,4 @@ Marque `[x]` só quando a tarefa estiver pronta E (se tiver `[HUMANO]`) o humano
 2026-12-19 | T0.1 | `find ~ -maxdepth 6 \( -name PLAN.md -o -name INVENTARIO.md \)` achou os dois em `~/noctalia-port/docs/`; copiados para `tx-desktop/docs/`.
 
 ## Registro de sessões
-2026-12-19 | T0.1 | criados estrutura, upstream.lock (3 SHAs de 40 chars) e docs (PLAN, INVENTARIO, STATUS) em tx-desktop | (pendente do push)
+2026-12-19 | T0.1 | criados estrutura, upstream.lock (3 SHAs de 40 chars) e docs (PLAN, INVENTARIO, STATUS) em tx-desktop | 528f09e
