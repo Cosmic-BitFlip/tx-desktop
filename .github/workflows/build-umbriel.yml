@@ -1,0 +1,71 @@
+name: build-umbriel
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - upstream.lock
+      - patches/umbriel/**
+      - .github/workflows/build-umbriel.yml
+
+env:
+  TX: docker exec -u 1000:1000 tmx
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ler upstream.lock
+        id: lock
+        run: |
+          line=$(grep '^umbriel ' upstream.lock)
+          set -- $line
+          echo "url=$2" >> "$GITHUB_OUTPUT"
+          echo "commit=$3" >> "$GITHUB_OUTPUT"
+
+      - name: Subir Termux
+        run: |
+          docker run -d --name tmx termux/termux-docker:aarch64 sleep infinity
+          sleep 5
+          $TX sh -c 'mkdir -p $HOME/work/repo'
+          tar c . | docker exec -i -u 1000:1000 tmx sh -c 'cd $HOME/work/repo && tar x'
+
+      - name: Dependencias e meson setup
+        run: |
+          $TX bash -ec '
+            set -e
+            cd $HOME/work
+            apt-get update
+            apt-get -y -o Dpkg::Options::=--force-confnew upgrade
+            apt-get -y install clang ninja pkg-config git python curl ca-certificates
+            apt-get -y install x11-repo && apt-get -y update
+            pip install meson || pip install --break-system-packages meson
+            apt-get -y install libwayland libwayland-protocols wlroots libxkbcommon libdrm libdisplay-info libpixman tomlplusplus nlohmann-json libcairo pango libei libudev-zero littlecms md4c libical
+            git clone "$1" umbriel
+            git -C umbriel checkout "$2"
+            for p in repo/patches/umbriel/*.patch; do
+              [ -e "$p" ] || continue
+              echo "aplicando $p"
+              patch -p1 -d umbriel < "$p"
+            done
+            cd umbriel
+            meson setup build -Dinit=none -Dtests=disabled -Dharness=disabled -Djemalloc=disabled 2>&1 | tee "$HOME/work/meson.log"
+            exit ${PIPESTATUS[0]}
+          ' _ "${{ steps.lock.outputs.url }}" "${{ steps.lock.outputs.commit }}"
+
+      - name: Coletar logs
+        if: always()
+        run: |
+          H=$($TX sh -c 'echo $HOME')
+          mkdir -p out
+          docker cp tmx:$H/work/meson.log out/ || true
+          docker cp tmx:$H/work/umbriel/build/meson-logs/meson-log.txt out/ || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: umbriel-build-log
+          path: out/
