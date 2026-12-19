@@ -5,7 +5,7 @@ Marque `[x]` só quando a tarefa estiver pronta E (se tiver `[HUMANO]`) o humano
 ## Tarefas
 - [x] T0.1 Criar o repo e a estrutura
 - [ ] T0.2 Limpeza do que é lixo comprovado
-- [ ] T0.3 Workflow reutilizável tx-ci
+- [x] T0.3 Workflow reutilizável tx-ci
 - [ ] T0.4 Consertar o OpenVox
 - [ ] T1.1 Workflow de build do Umbriel (falha controlada)
 - [ ] T1.2 Patch 0001 opção meson termux + fake headers
@@ -33,15 +33,17 @@ Marque `[x]` só quando a tarefa estiver pronta E (se tiver `[HUMANO]`) o humano
 - [ ] M7 Distribuição
 
 ## Tarefa atual
-T0.2 — 49 itens movidos para `~/.tx-lixeira/2026-12-19/`; aguardando o humano rodar `tx-wayland --restart` e confirmar que a sessão sobe igual.
+T0.4 — em andamento.
 
 ## BLOQUEIOS
 (vazio) Formato: `Tx.y | data | o que tentou | log (últimas 20 linhas) | o que precisa do humano`
 
 ## Descobertas e decisões novas
 2026-12-19 | T0.1 | `find ~ -maxdepth 6 \( -name PLAN.md -o -name INVENTARIO.md \)` achou os dois em `~/noctalia-port/docs/`; copiados para `tx-desktop/docs/`.
+2026-12-19 | T0.3 | workflow do luciole (lido): checkout -> clona luciole no ref -> docker termux/termux-docker:aarch64 -> copia repo+src para $HOME/work -> `bash build.sh` (apt deps, patches, meson/ninja, pkgroot, dpkg-deb) -> coleta `build.log`/meson-log/`*.deb` -> upload artifact -> release `latest`. Movido para `tx-ci` build-deb.yml (inputs nome/versao/deps_pkg/build_script/patches_dir) e release.yml; luciole virou `uses: Cosmic-BitFlip/tx-ci/...@master`. Build ok (run 50551573695); `dpkg-deb -c` mostra `./data/data/com.termux/files/usr/bin/luciole`, `Architecture: aarch64`.
 2026-12-19 | T0.2 | `grep -rn` achou referências ativas e não movi: `~/.config/wallpaper{,-land}` (fallback em `~/.local/bin/tx-ctl`), `~/.tx-home/pulse.log` (`tx-supervise`), `~/.cache/tx/i3-{cores,visual}` (`tx-tema`/`tx-visual`). `~/.config/quickshell/tx/shell-x11.qml` não tocado (regra). Hooks de `tx-wayland-init` em `.bashrc/.profile/.zshrc` são linhas, não movidos.
 
 ## Registro de sessões
 2026-12-19 | T0.1 | criados estrutura, upstream.lock (3 SHAs de 40 chars) e docs (PLAN, INVENTARIO, STATUS) em tx-desktop | 528f09e
 2026-12-19 | T0.2 | 49 itens REMOVER com 'Em uso?=Não' movidos para `~/.tx-lixeira/2026-12-19/`; `docs/LIMPEZA.md` escrito; aguardando confirmação humana | 324d395
+2026-12-19 | T0.3 | tx-ci com build-deb.yml e release.yml; luciole chama tx-ci e build passou; dpkg-deb -c conferido | 3faed80 (tx-ci) / 728b286+4e1cf80 (luciole)
