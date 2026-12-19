@@ -44,4 +44,4 @@ T0.2 — 49 itens movidos para `~/.tx-lixeira/2026-12-19/`; aguardando o humano 
 
 ## Registro de sessões
 2026-12-19 | T0.1 | criados estrutura, upstream.lock (3 SHAs de 40 chars) e docs (PLAN, INVENTARIO, STATUS) em tx-desktop | 528f09e
-2026-12-19 | T0.2 | 49 itens REMOVER com 'Em uso?=Não' movidos para `~/.tx-lixeira/2026-12-19/`; `docs/LIMPEZA.md` escrito; aguardando confirmação humana | (este commit)
+2026-12-19 | T0.2 | 49 itens REMOVER com 'Em uso?=Não' movidos para `~/.tx-lixeira/2026-12-19/`; `docs/LIMPEZA.md` escrito; aguardando confirmação humana | 324d395
