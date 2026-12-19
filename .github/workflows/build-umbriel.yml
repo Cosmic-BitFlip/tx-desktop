@@ -52,7 +52,7 @@ jobs:
               patch -p1 -d umbriel < "$p"
             done
             cd umbriel
-            meson setup build -Dinit=none -Dtests=disabled -Dharness=disabled -Djemalloc=disabled 2>&1 | tee "$HOME/work/meson.log"
+            meson setup build -Dinit=none -Dtests=disabled -Dharness=disabled -Djemalloc=disabled -Dtermux=true 2>&1 | tee "$HOME/work/meson.log"
             exit ${PIPESTATUS[0]}
           ' _ "${{ steps.lock.outputs.url }}" "${{ steps.lock.outputs.commit }}"
 
