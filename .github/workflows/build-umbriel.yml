@@ -43,7 +43,7 @@ jobs:
             apt-get -y install clang ninja pkg-config git python curl ca-certificates
             apt-get -y install x11-repo && apt-get -y update
             pip install meson || pip install --break-system-packages meson
-            apt-get -y install libwayland libwayland-protocols wlroots libxkbcommon libdrm libdisplay-info libpixman tomlplusplus nlohmann-json libcairo pango libei libudev-zero littlecms md4c libical
+            apt-get -y install libwayland libwayland-protocols wlroots libxkbcommon libdrm libdisplay-info libpixman tomlplusplus nlohmann-json libcairo pango libei libudev-zero littlecms md4c libical libglvnd-dev
             git clone "$1" umbriel
             git -C umbriel checkout "$2"
             for p in repo/patches/umbriel/*.patch; do
