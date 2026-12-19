@@ -7,7 +7,7 @@ Marque `[x]` só quando a tarefa estiver pronta E (se tiver `[HUMANO]`) o humano
 - [ ] T0.2 Limpeza do que é lixo comprovado
 - [x] T0.3 Workflow reutilizável tx-ci
 - [ ] T0.4 Consertar o OpenVox
-- [ ] T1.1 Workflow de build do Umbriel (falha controlada)
+- [x] T1.1 Workflow de build do Umbriel (falha controlada)
 - [ ] T1.2 Patch 0001 opção meson termux + fake headers
 - [ ] T1.3 Patch 0002 arquivos AHB e txwl
 - [ ] T1.4 Patch 0003 portar scenefx-termux.patch para o umbrielfx
@@ -33,12 +33,13 @@ Marque `[x]` só quando a tarefa estiver pronta E (se tiver `[HUMANO]`) o humano
 - [ ] M7 Distribuição
 
 ## Tarefa atual
-T0.4 — em andamento.
+T1.2 — em andamento.
 
 ## BLOQUEIOS
 (vazio) Formato: `Tx.y | data | o que tentou | log (últimas 20 linhas) | o que precisa do humano`
 
 ## Descobertas e decisões novas
+2026-12-19 | T1.1 | proof (run 50552476779, log): `Run-time dependency wayland-server found: YES 1.26.0` / `wayland-client found: YES 1.26.0` / `wayland-protocols found: YES 1.49` / `wlroots-0.20 found: YES 0.20.3` / `Fetching value of define "WLR_HAS_SESSION" with dependency wlroots-0.20: 0` / `` / `meson.build:87:2: ERROR: Problem encountered: Umbriel requires wlroots built with session support` / `` / `A full log can be found at /data/data/com.termux/files/home/work/umbriel/build/meson-logs/meson-log.txt` / `Process completed with exit code 1.` — deps instaladas no container: clang ninja pkg-config git python curl ca-certificates meson(pip) x11-repo libwayland libwayland-protocols wlroots libxkbcommon libdrm libdisplay-info libpixman tomlplusplus nlohmann-json libcairo pango libei libudev-zero littlecms md4c libical (todas em x11-repo: wlroots, libxkbcommon, libei).
 2026-12-19 | T0.1 | `find ~ -maxdepth 6 \( -name PLAN.md -o -name INVENTARIO.md \)` achou os dois em `~/noctalia-port/docs/`; copiados para `tx-desktop/docs/`.
 2026-12-19 | T0.3 | workflow do luciole (lido): checkout -> clona luciole no ref -> docker termux/termux-docker:aarch64 -> copia repo+src para $HOME/work -> `bash build.sh` (apt deps, patches, meson/ninja, pkgroot, dpkg-deb) -> coleta `build.log`/meson-log/`*.deb` -> upload artifact -> release `latest`. Movido para `tx-ci` build-deb.yml (inputs nome/versao/deps_pkg/build_script/patches_dir) e release.yml; luciole virou `uses: Cosmic-BitFlip/tx-ci/...@master`. Build ok (run 50551573695); `dpkg-deb -c` mostra `./data/data/com.termux/files/usr/bin/luciole`, `Architecture: aarch64`.
 2026-12-19 | T0.2 | `grep -rn` achou referências ativas e não movi: `~/.config/wallpaper{,-land}` (fallback em `~/.local/bin/tx-ctl`), `~/.tx-home/pulse.log` (`tx-supervise`), `~/.cache/tx/i3-{cores,visual}` (`tx-tema`/`tx-visual`). `~/.config/quickshell/tx/shell-x11.qml` não tocado (regra). Hooks de `tx-wayland-init` em `.bashrc/.profile/.zshrc` são linhas, não movidos.
@@ -47,3 +48,4 @@ T0.4 — em andamento.
 2026-12-19 | T0.1 | criados estrutura, upstream.lock (3 SHAs de 40 chars) e docs (PLAN, INVENTARIO, STATUS) em tx-desktop | 528f09e
 2026-12-19 | T0.2 | 49 itens REMOVER com 'Em uso?=Não' movidos para `~/.tx-lixeira/2026-12-19/`; `docs/LIMPEZA.md` escrito; aguardando confirmação humana | 324d395
 2026-12-19 | T0.3 | tx-ci com build-deb.yml e release.yml; luciole chama tx-ci e build passou; dpkg-deb -c conferido | 3faed80 (tx-ci) / 728b286+4e1cf80 (luciole)
+2026-12-19 | T1.1 | build-umbriel.yml clona umbriel no SHA do upstream.lock, aplica patches/umbriel/*.patch, instala deps e roda meson setup; falhou como esperado no error() de WLR_HAS_SESSION | 1f5a37b
