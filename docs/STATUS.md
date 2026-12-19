@@ -1,0 +1,45 @@
+# STATUS.md — o agente atualiza SOMENTE este arquivo para registrar progresso
+
+Marque `[x]` só quando a tarefa estiver pronta E (se tiver `[HUMANO]`) o humano confirmou.
+
+## Tarefas
+- [x] T0.1 Criar o repo e a estrutura
+- [ ] T0.2 Limpeza do que é lixo comprovado
+- [ ] T0.3 Workflow reutilizável tx-ci
+- [ ] T0.4 Consertar o OpenVox
+- [ ] T1.1 Workflow de build do Umbriel (falha controlada)
+- [ ] T1.2 Patch 0001 opção meson termux + fake headers
+- [ ] T1.3 Patch 0002 arquivos AHB e txwl
+- [ ] T1.4 Patch 0003 portar scenefx-termux.patch para o umbrielfx
+- [ ] T1.5 Patch 0004 backend txwl no Umbriel
+- [ ] T1.6 Empacotar umbriel-termux e o shim
+- [ ] T2.1 Script de execução
+- [ ] T2.2 Primeira imagem
+- [ ] T2.3 Configuração leve
+- [ ] T3.1 Dependências simples do Noctalia
+- [ ] T3.2 libqalculate
+- [ ] T3.3 sdbus-c++
+- [ ] T3.4 Patch PAM e polkit opcionais
+- [ ] T3.5 Pacote noctalia-termux
+- [ ] T3.6 Teste na bancada
+- [ ] T4.1 Mapear o tx-ctl
+- [ ] T4.2 Script de sessão
+- [ ] T4.3 Adaptar tx-supervise e orientwatch
+- [ ] T5.1 Escala para 720 px
+- [ ] T5.2 Patches de layout
+- [ ] T5.3 Ações por toque e gestos
+- [ ] T5.4 Teclado virtual
+- [ ] M6 Paridade (uma linha por item, adicione conforme avançar)
+- [ ] M7 Distribuição
+
+## Tarefa atual
+(nenhuma iniciada — T0.1 concluída)
+
+## BLOQUEIOS
+(vazio) Formato: `Tx.y | data | o que tentou | log (últimas 20 linhas) | o que precisa do humano`
+
+## Descobertas e decisões novas
+2026-12-19 | T0.1 | `find ~ -maxdepth 6 \( -name PLAN.md -o -name INVENTARIO.md \)` achou os dois em `~/noctalia-port/docs/`; copiados para `tx-desktop/docs/`.
+
+## Registro de sessões
+2026-12-19 | T0.1 | criados estrutura, upstream.lock (3 SHAs de 40 chars) e docs (PLAN, INVENTARIO, STATUS) em tx-desktop | (pendente do push)
