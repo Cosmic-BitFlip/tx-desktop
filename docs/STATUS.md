@@ -33,13 +33,15 @@ Marque `[x]` só quando a tarefa estiver pronta E (se tiver `[HUMANO]`) o humano
 - [ ] M7 Distribuição
 
 ## Tarefa atual
-(nenhuma iniciada — T0.1 concluída)
+T0.2 — 49 itens movidos para `~/.tx-lixeira/2026-12-19/`; aguardando o humano rodar `tx-wayland --restart` e confirmar que a sessão sobe igual.
 
 ## BLOQUEIOS
 (vazio) Formato: `Tx.y | data | o que tentou | log (últimas 20 linhas) | o que precisa do humano`
 
 ## Descobertas e decisões novas
 2026-12-19 | T0.1 | `find ~ -maxdepth 6 \( -name PLAN.md -o -name INVENTARIO.md \)` achou os dois em `~/noctalia-port/docs/`; copiados para `tx-desktop/docs/`.
+2026-12-19 | T0.2 | `grep -rn` achou referências ativas e não movi: `~/.config/wallpaper{,-land}` (fallback em `~/.local/bin/tx-ctl`), `~/.tx-home/pulse.log` (`tx-supervise`), `~/.cache/tx/i3-{cores,visual}` (`tx-tema`/`tx-visual`). `~/.config/quickshell/tx/shell-x11.qml` não tocado (regra). Hooks de `tx-wayland-init` em `.bashrc/.profile/.zshrc` são linhas, não movidos.
 
 ## Registro de sessões
 2026-12-19 | T0.1 | criados estrutura, upstream.lock (3 SHAs de 40 chars) e docs (PLAN, INVENTARIO, STATUS) em tx-desktop | 528f09e
+2026-12-19 | T0.2 | 49 itens REMOVER com 'Em uso?=Não' movidos para `~/.tx-lixeira/2026-12-19/`; `docs/LIMPEZA.md` escrito; aguardando confirmação humana | (este commit)
